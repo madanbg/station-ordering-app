@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background: #020617;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.16), transparent 34%),
+    #020617;
+  background-size: 42px 42px, 42px 42px, 100% 100%, auto;
+  color: #e2e8f0;
+}
+
+* {
+  font-family: 'Courier Prime', monospace;
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+}
+
+.card-hover {
+  @apply transition-all duration-300 ease-out;
+}
+
+.card-hover:hover {
+  @apply -translate-y-0.5 shadow-xl shadow-slate-950/40;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+.animate-slide-right {
+  animation: slideInFromRight 0.6s ease-out;
+}
+
+.app-shell {
+  background:
+    linear-gradient(135deg, rgba(2, 6, 23, 0.98), rgba(15, 23, 42, 0.94)),
+    radial-gradient(circle at top, rgba(59, 130, 246, 0.18), transparent 36%);
+}
+
+.content-shell > div > div[class*="bg-"] {
+  box-shadow: 0 24px 70px rgba(2, 6, 23, 0.28);
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold transition-all duration-300 border border-blue-300/20 shadow-lg shadow-blue-950/30;
+}
+
+.btn-primary:hover:not(:disabled) {
+  @apply -translate-y-0.5 shadow-xl shadow-blue-950/50;
+}
+
+.btn-primary:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-slate-900/80 text-slate-200 border border-slate-600 transition-all duration-300 shadow-lg shadow-slate-950/20;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  @apply border-blue-500 text-blue-400;
+}
+
+.level-badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold mr-2 shadow-sm;
+}
+
+.level-1 {
+  @apply bg-blue-500/20 text-blue-400 border border-blue-500;
+}
+
+.level-2 {
+  @apply bg-purple-500/20 text-purple-400 border border-purple-500;
+}
+
+.level-3 {
+  @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500;
+}
+
+.level-4 {
+  @apply bg-orange-500/20 text-orange-400 border border-orange-500;
+}
+
+.level-5 {
+  @apply bg-cyan-500/20 text-cyan-400 border border-cyan-500;
+}
+
+.level-step {
+  @apply min-w-0 rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2 text-left text-xs text-slate-400 transition-all duration-300;
+}
+
+.level-step:hover {
+  @apply border-blue-400/60 text-slate-100 bg-slate-800;
+}
+
+.level-step-active {
+  @apply border-blue-400 bg-blue-500/15 text-blue-100 shadow-lg shadow-blue-950/30;
+}
+
+.level-step-complete {
+  @apply border-emerald-500/40 text-emerald-200 bg-emerald-500/10;
+}
+
+.level-step-number {
+  @apply mb-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-950 text-[11px] font-bold;
+}
+
+.level-step-active .level-step-number {
+  @apply bg-blue-500 text-white;
+}
+
+.level-step-complete .level-step-number {
+  @apply bg-emerald-500 text-white;
+}
+
+textarea,
+input {
+  color-scheme: dark;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+  color: #f8fafc;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
